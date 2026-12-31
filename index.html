@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Klyro is a clean command workspace for file, image and video hosting.">
+  <title>Klyro — Command Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="/public/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script src="/src/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m4 4 16 8-16 8 3-8-3-8Z"/><path d="M7 12h13"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 6v15M8 7h8M8 11h8"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Z"/><path d="M13 3v7h7M8 15h8M8 18h6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3Z"/></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 7a3 3 0 1 1-3-3h12a3 3 0 1 1-3 3v10a3 3 0 1 1-3 3H6a3 3 0 1 1 3-3V7Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21V4.5Z"/><path d="M4 5h12M8 9h8M8 13h6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z"/><path d="M12 12v7m-3-3 3 3 3-3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main menu">
+      <div class="side-head">
+        <div class="brand-mark">K</div>
+        <div><strong>Klyro</strong><span>Command workspace</span></div>
+        <button class="icon-button close-side" id="closeSidebar" aria-label="Close menu"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <button class="new-session" id="newSession"><svg><use href="#i-plus"/></svg>New session</button>
+      <div class="side-label">WORKSPACE</div>
+      <button class="side-link active" data-tab="home"><svg><use href="#i-home"/></svg>Home</button>
+      <button class="side-link" data-tab="library"><svg><use href="#i-library"/></svg>Upload history</button>
+      <button class="side-link" data-tab="tools"><svg><use href="#i-grid"/></svg>Tools & commands</button>
+      <div class="side-label side-label-spaced">PREFERENCES</div>
+      <button class="side-link" id="themeToggle"><svg><use href="#i-moon"/></svg>Appearance <span class="side-end">Auto</span></button>
+      <button class="side-link" id="adminOpen"><svg><use href="#i-lock"/></svg>Admin access <span class="side-end" id="adminState">Locked</span></button>
+      <div class="side-bottom">
+        <div class="secure-note"><svg><use href="#i-shield"/></svg><span>Private API credentials stay on the server.</span></div>
+        <div class="version">Klyro 1.1.0 · Web workspace</div>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+        <button class="brand-pill" id="brandHome" aria-label="Klyro home"><span class="brand-mark small">K</span><span>Klyro</span><span class="pill-divider"></span><small>Workspace</small></button>
+        <div class="top-actions">
+          <button class="icon-button voice-button" id="voiceButton" aria-label="Voice input" title="Voice input"><svg><use href="#i-mic"/></svg></button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="view home-view" id="homeView">
+          <div class="welcome-block">
+            <div class="welcome-mark"><span class="brand-mark large">K</span></div>
+            <p class="eyebrow">YOUR COMMAND WORKSPACE</p>
+            <h1 id="greeting">Good evening</h1>
+            <p class="welcome-subtitle">What would you like to do today?</p>
+            <p class="welcome-caption">Run a command, host a file, or explore your tools.</p>
+          </div>
+          <div class="quick-actions">
+            <button class="quick-card" data-host="file"><span class="quick-icon blue"><svg><use href="#i-file"/></svg></span><span><strong>File hosting</strong><small>Upload documents & files</small></span><span class="quick-arrow">↗</span></button>
+            <button class="quick-card" data-host="image"><span class="quick-icon violet"><svg><use href="#i-image"/></svg></span><span><strong>Image hosting</strong><small>Share images with a link</small></span><span class="quick-arrow">↗</span></button>
+            <button class="quick-card" data-host="video"><span class="quick-icon orange"><svg><use href="#i-video"/></svg></span><span><strong>Video hosting</strong><small>Upload video files</small></span><span class="quick-arrow">↗</span></button>
+          </div>
+          <div class="command-hints"><span class="hint-label">TRY A COMMAND</span><button class="command-chip" data-command="/help">/help</button><button class="command-chip" data-command="/docs">/docs</button><button class="command-chip" data-command="/status">/status</button></div>
+        </section>
+
+        <section class="view conversation-view hidden" id="conversationView" aria-live="polite">
+          <div class="conversation-inner" id="conversationInner"></div>
+        </section>
+
+        <section class="view secondary-view hidden" id="libraryView">
+          <div class="page-heading"><p class="eyebrow">YOUR FILES</p><h1>Upload history</h1><p>Links created from this browser are saved here.</p></div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+
+        <section class="view secondary-view hidden" id="toolsView">
+          <div class="page-heading"><p class="eyebrow">WORKSPACE TOOLS</p><h1>Tools & commands</h1><p>Choose a hosting action or use a command in the composer.</p></div>
+          <div class="tool-grid">
+            <button class="tool-card" data-host="file"><span class="tool-icon blue"><svg><use href="#i-file"/></svg></span><strong>File hosting</strong><span>Host documents, archives and other files.</span><code>/host file</code></button>
+            <button class="tool-card" data-host="image"><span class="tool-icon violet"><svg><use href="#i-image"/></svg></span><strong>Image hosting</strong><span>Upload PNG, JPG, GIF, WebP and more.</span><code>/host image</code></button>
+            <button class="tool-card" data-host="video"><span class="tool-icon orange"><svg><use href="#i-video"/></svg></span><strong>Video hosting</strong><span>Upload MP4, MOV, WebM and other video.</span><code>/host video</code></button>
+            <button class="tool-card" id="docsTool"><span class="tool-icon green"><svg><use href="#i-book"/></svg></span><strong>Command guide</strong><span>See available commands and examples.</span><code>/docs</code></button>
+          </div>
+          <div class="notice-card"><svg><use href="#i-shield"/></svg><div><strong>Upload security</strong><p>Uploads are sent through a server-side API route. Your DropLink API key is not included in browser JavaScript. Admin access is required before using the hosting API.</p></div></div>
+        </section>
+      </main>
+
+      <footer class="composer-area">
+        <div class="composer-wrap">
+          <div class="attachment-preview hidden" id="attachmentPreview"><span class="attachment-type" id="attachmentType">FILE</span><span class="attachment-name" id="attachmentName"></span><button class="remove-attachment" id="removeAttachment" aria-label="Remove attachment"><svg><use href="#i-x"/></svg></button></div>
+          <div class="composer">
+            <button class="composer-plus" id="attachButton" aria-label="Attach file" title="Attach file"><svg><use href="#i-plus"/></svg></button>
+            <input id="commandInput" type="text" autocomplete="off" spellcheck="false" placeholder="Ask Klyro or type a command…" aria-label="Message or command">
+            <button class="composer-send" id="sendButton" aria-label="Send command"><svg><use href="#i-send"/></svg></button>
+          </div>
+          <div class="composer-foot"><span>Commands start with <kbd>/</kbd></span><span>Files up to 4 MB through this Vercel route</span></div>
+        </div>
+      </footer>
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <button class="bottom-link active" data-tab="home"><svg><use href="#i-home"/></svg><span>Home</span></button>
+        <button class="bottom-link" data-tab="library"><svg><use href="#i-library"/></svg><span>Library</span></button>
+        <button class="bottom-link" data-tab="tools"><svg><use href="#i-grid"/></svg><span>Tools</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <input id="filePicker" type="file" hidden>
+  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-card">
+      <button class="modal-close icon-button" id="closeAdminModal" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      <div class="modal-icon"><svg><use href="#i-lock"/></svg></div>
+      <p class="eyebrow">RESTRICTED AREA</p>
+      <h2 id="adminTitle">Admin access</h2>
+      <p class="modal-description">Sign in to enable file, image and video hosting for this workspace.</p>
+      <form id="adminForm">
+        <label for="adminPassword">Admin password</label>
+        <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter your admin password" required>
+        <p class="form-error hidden" id="adminError"></p>
+        <button class="primary-button" id="adminSubmit" type="submit">Unlock workspace</button>
+      </form>
+      <p class="modal-footnote">Your password is checked by the server and is never stored in the page.</p>
+    </div>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>
